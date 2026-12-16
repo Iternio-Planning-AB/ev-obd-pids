@@ -47,6 +47,11 @@
     "supports": ["calibration", "driving", "charging"],
     "pids": "zoe"
   },
+  "renault:r5-e-tech:*": {
+    "supports": ["calibration", "driving", "charging"],
+    "pids": "r5_etech",
+    "groups": ["tester"]
+  },
   "volkswagen:id*": {
     "supports": ["calibration", "driving", "charging"],
     "pids": "MEB"

@@ -1,0 +1,123 @@
+{
+    "init_commands": {
+        "command": [
+            "ATZ",
+            "ATE0",
+            "ATAL",
+            "ATCP18",
+            "ATSP7",
+            "ATFCSD300000",
+            "ATFCSM1"
+        ]
+    },
+    "obd_protocol": "7",
+    "data_commands": {
+        "command": [
+            "ATSHDADBF1",
+            "ATCRA18DAF1DB",
+            "ATFCSH18DADBF1",
+            "2291C8",
+            "229003",
+            "229012",
+            "229013",
+            "229014",
+            "229006",
+            "229284",
+            "229002",
+            "ATSHDADAF1",
+            "ATCRA18DAF1DA",
+            "ATFCSH18DADAF1",
+            "22F4A6",
+            "22F40D",
+            "22F446"
+        ]
+    },
+    "soc": {
+        "equation": "0.01*(A*256+B)",
+        "minValue": "-5",
+        "maxValue": "105",
+        "type": "Number",
+        "command": "229002",
+        "ecu": "DADBF1"
+    },
+    "soe": {
+        "equation": "A*65536+B*256+C",
+        "minValue": "0",
+        "maxValue": "60000",
+        "type": "Number",
+        "command": "2291C8",
+        "ecu": "DADBF1"
+    },
+    "soh": {
+        "equation": "0.01*(A*256+B)",
+        "minValue": "50",
+        "maxValue": "105",
+        "type": "Number",
+        "command": "229003",
+        "ecu": "DADBF1"
+    },
+    "voltage": {
+        "equation": "((A<<24)+(B<<16)+(C<<8)+D)/1024",
+        "minValue": "230",
+        "maxValue": "400",
+        "type": "Number",
+        "command": "229006",
+        "ecu": "DADBF1"
+    },
+    "current": {
+        "equation": "-0.001*(Signed(A)*16777216+B*65536+C*256+D)",
+        "minValue": "-400",
+        "maxValue": "600",
+        "type": "Number",
+        "command": "229284",
+        "ecu": "DADBF1"
+    },
+    "batt_temp": {
+        "equation": "(A*256+B)/16-40",
+        "minValue": "-40",
+        "maxValue": "80",
+        "type": "Number",
+        "command": "229012",
+        "ecu": "DADBF1"
+    },
+    "batt_temp_min": {
+        "equation": "(A*256+B)/16-40",
+        "minValue": "-40",
+        "maxValue": "80",
+        "type": "Number",
+        "command": "229013",
+        "ecu": "DADBF1"
+    },
+    "batt_temp_max": {
+        "equation": "(A*256+B)/16-40",
+        "minValue": "-40",
+        "maxValue": "80",
+        "type": "Number",
+        "command": "229014",
+        "ecu": "DADBF1"
+    },
+    "odometer": {
+        "equation": "((A<<24)+(B<<16)+(C<<8)+D)/10",
+        "minValue": "0",
+        "maxValue": "1000000",
+        "type": "Number",
+        "command": "22F4A6",
+        "ecu": "DADAF1"
+    },
+    "vehicle_reported_speed": {
+        "equation": "A",
+        "minValue": "0",
+        "maxValue": "255",
+        "type": "Number",
+        "command": "22F40D",
+        "ecu": "DADAF1"
+    },
+    "ext_temp": {
+        "equation": "A-40",
+        "minValue": "-40",
+        "maxValue": "80",
+        "type": "Number",
+        "command": "22F446",
+        "ecu": "DADAF1"
+    }
+}
